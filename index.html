@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial Médico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Centro de Salud - Historial Médico</h1>
+    </header>
+
+    <main>
+        <h2>Pacientes Registrados</h2>
+        <p>Listado de pacientes y sus diagnósticos recientes:</p>
+
+        <div class="bloque">
+            {% for row in rows %}
+            <div>
+                <h3>{{ row.nombre }}</h3>
+                <p>{{ row.diagnostico }}</p>
+                <img src="{{ url_for('static', filename=row.imagen) }}" alt="{{ row.nombre }}">
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Centro Médico Santa Fe</p>
+    </footer>
+</body>
+</html>
